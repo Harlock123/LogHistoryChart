@@ -4,6 +4,7 @@ using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.Media.Immutable;
 using Avalonia.Metadata;
 using Avalonia.Threading;
 
@@ -50,7 +51,8 @@ public class HistoryChart : Control
     /// <summary>Defines <see cref="FrameRate"/>.</summary>
     public static readonly StyledProperty<int> FrameRateProperty = AvaloniaProperty.Register<HistoryChart, int>(nameof(FrameRate), 30, validate: v => v is >= 1 and <= 240);
 
-    private static readonly DashStyle CursorDash = new([3, 3], 0);
+    // Immutable, so no thread owns it: the class may first be touched on a thread other than the window's.
+    private static readonly ImmutableDashStyle CursorDash = new([3, 3], 0);
 
     private readonly List<Bucket> _buckets = [];
     private readonly List<Point> _line = [], _top = [], _bottom = [];

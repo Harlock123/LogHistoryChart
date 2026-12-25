@@ -34,9 +34,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -87,7 +87,7 @@ jobs:
         run: dotnet pack src/LogHistoryChart -c Release -p:Version="$VERSION" -o dist
 
       - name: Add the user guide
-        run: cp USERGUIDE.pdf "dist/LogHistoryChart-UserGuide.pdf"
+        run: cp USERGUIDE.pdf "dist/LogHistoryChart-User-Guide.pdf"
 
       - name: Checksums
         run: cd dist && sha256sum * > SHA256SUMS
@@ -103,7 +103,7 @@ jobs:
           yours, extract it and run `LogHistoryChart.Demo`. Nothing else to install.
 
           To use the control in your own Avalonia 12 app, install the `.nupkg` attached below; the README
-          says how. `LogHistoryChart-UserGuide.pdf` covers everything it does.
+          says how. `LogHistoryChart-User-Guide.pdf` covers everything it does.
 
           On macOS the demo is not signed, so the first launch is blocked: run
           `xattr -d com.apple.quarantine LogHistoryChart.Demo` once, or allow it under

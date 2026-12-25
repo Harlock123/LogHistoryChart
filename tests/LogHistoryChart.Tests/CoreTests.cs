@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace LogHistoryChart.Tests;
 
 public class CoreTests
@@ -142,5 +144,19 @@ public class CoreTests
         Assert.Equal("0", HistoryChart.Short(-0.0));
         Assert.Equal("20M", HistoryChart.Short(2e7));
         Assert.Equal("100", HistoryChart.Short(100));
+    }
+
+    /// <summary>
+    /// A shared AvaloniaObject belongs to the thread that first touches its class, and drawing with it then throws on
+    /// the window's own thread. Values may be added from any thread, so nothing shared may be one.
+    /// </summary>
+    [Fact]
+    public void Nothing_shared_belongs_to_a_thread()
+    {
+        var owned = typeof(HistoryChart).Assembly.GetTypes()
+            .SelectMany(t => t.GetFields(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+            .Where(f => !f.IsLiteral && !f.DeclaringType!.ContainsGenericParameters && f.GetValue(null) is Avalonia.AvaloniaObject)
+            .Select(f => $"{f.DeclaringType!.Name}.{f.Name}");
+        Assert.Empty(owned);
     }
 }
