@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/LogHistoryChart/LogHistoryChart.csproj" />
+  <Project Path="src/LogHistoryChart.Demo/LogHistoryChart.Demo.csproj" />
+  <Project Path="tests/LogHistoryChart.Tests/LogHistoryChart.Tests.csproj" />
+</Solution>

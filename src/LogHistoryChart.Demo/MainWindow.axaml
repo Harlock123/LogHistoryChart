@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:LogHistoryChart" x:Class="LogHistoryChart.Demo.MainWindow"
+        Title="LogHistoryChart demo" Width="1100" Height="680" MinWidth="520" MinHeight="380">
+  <DockPanel Margin="12">
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8" ItemSpacing="12" LineSpacing="6">
+      <CheckBox x:Name="Log" Content="Logarithmic" IsChecked="True" />
+      <CheckBox x:Name="Fit" Content="Fit to history" />
+      <CheckBox x:Name="Glow" Content="Glow" />
+      <CheckBox x:Name="Range" Content="Min/max band" IsChecked="True" />
+      <CheckBox x:Name="Pause" Content="Pause" />
+      <ComboBox x:Name="Spans" />
+      <ComboBox x:Name="Themes" />
+      <Button x:Name="Spike" Content="Spike" />
+      <Button x:Name="Gap" Content="3 s gap" />
+      <Button x:Name="Restart" Content="Clear history" />
+    </WrapPanel>
+    <Grid RowDefinitions="*,10,*">
+      <c:HistoryChart x:Name="Cpu" ChartTheme="{x:Static c:ChartTheme.Dark}" Maximum="100" Unit="%" DisplayDelay="0:0:0.3">
+        <c:ChartSeries Name="CPU" />
+        <c:ChartSeries Name="Memory" />
+      </c:HistoryChart>
+      <c:HistoryChart x:Name="Net" Grid.Row="2" Unit="B/s" DisplayDelay="0:0:0.3">
+        <c:ChartSeries Name="Receive" Color="#FFB347" />
+        <c:ChartSeries Name="Send" Color="#B388EB" />
+      </c:HistoryChart>
+    </Grid>
+  </DockPanel>
+</Window>
