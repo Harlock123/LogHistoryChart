@@ -43,7 +43,7 @@ Or run it from source: `dotnet run -c Release --project src/LogHistoryChart.Demo
 
 ## Installation
 
-The package is not on NuGet.org yet. Either reference the project:
+The package is not on NuGet.org. Either reference the project:
 
 ```xml
 <ProjectReference Include="..\LogHistoryChart\src\LogHistoryChart\LogHistoryChart.csproj" />
